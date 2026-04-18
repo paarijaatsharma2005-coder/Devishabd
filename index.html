@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Devisha! 🎂✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cake {
+            font-size: clamp(5rem, 20vw, 10rem);
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+            font-weight: 700;
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px #ff6b6b;
+            }
+            to { 
+                text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 50px #feca57;
+            }
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 5vw, 1.8rem);
+            max-width: 90%;
+            line-height: 1.6;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            font-weight: 300;
+        }
+
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .balloon {
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+            position: relative;
+        }
+
+        .balloon:nth-child(1) { 
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e); 
+            animation-delay: 0s; 
+        }
+        .balloon:nth-child(2) { 
+            background: linear-gradient(135deg, #feca57, #ffd93d); 
+            animation-delay: 0.5s; 
+        }
+        .balloon:nth-child(3) { 
+            background: linear-gradient(135deg, #ff9ff3, #ffb3d8); 
+            animation-delay: 1s; 
+        }
+        .balloon:nth-child(4) { 
+            background: linear-gradient(135deg, #54a0ff, #7db9ff); 
+            animation-delay: 1.5s; 
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        .string {
+            width: 2px;
+            height: 40px;
+            background: rgba(0,0,0,0.3);
+            margin: 0 auto;
+            position: relative;
+            top: -8px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .btn:hover, .btn:active {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.4);
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            z-index: 3;
+        }
+
+        @media (max-width: 480px) {
+            .balloons { gap: 12px; }
+            .balloon { width: 45px; height: 65px; }
+            .btn { padding: 15px 28px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="container">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday<br>Devisha! 🎉</h1>
+        <p class="message">
+            Wishing you the <strong>most amazing</strong> birthday! 🌟<br>
+            May this year bring you endless joy, love, and all your heart desires! 💖<br>
+            You're the best sister-friend ever! 🥰
+        </p>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="string"></div>
+            <div class="balloon"></div>
+            <div class="string"></div>
+            <div class="balloon"></div>
+            <div class="string"></div>
+            <div class="balloon"></div>
+        </div>
+
+        <button class="btn" onclick="launchFireworks()">🎆 Launch Fireworks!</button>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for Devisha | Tap/Swipe up for fireworks! ✨
+    </div>
+
+    <script>
+        // Create twinkling stars (GitHub Pages optimized)
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 1 + 1.5) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Fireworks optimized for performance
+        function launchFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            fireworksContainer.innerHTML = ''; // Clear previous
+            
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => createFirework(fireworksContainer), i * 40);
+            }
+        }
+
+        function createFirework(container) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            const colors = ['#ff6b6b', '#feca57', '#ff9ff3', '#54a0ff', '#00d2d3', '#ff9f43', '#fff'];
+            
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            container.appendChild(firework);
+            
+            firework.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: 'scale(12)', opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            }).onfinish = () => firework.remove();
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            createStars();
+            // Auto fireworks after 2 seconds
+            setTimeout(launchFireworks, 2500);
+        });
+
+        // Mobile gestures
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            if (touchStartY - touchEndY > 75) { // Swipe up
+                launchFireworks();
+            }
+        });
+
+        // Desktop click anywhere for fireworks
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                launchFireworks();
+            }
+        });
+    </script>
+</body>
+</html>
